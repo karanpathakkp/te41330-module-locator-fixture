@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Subs – Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header id="hdr"></header>
+<main>
+  <h1>Welcome to Demo Subs</h1>
+  <p id="status" class="status-line"></p>
+  <p class="hint">Use <b>Locations</b> in the header to pick a store and open the menu.</p>
+  <div id="debug" class="debug"></div>
+</main>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var delay = parseInt(params.get('delay') || '15', 10);
+  if (isNaN(delay) || delay < 0) delay = 15;
+  var instant = params.get('state') === 'loggedin';
+  var showDebug = params.get('debug') === '1';
+  var qs = location.search;
+
+  var LOADING =
+    '<div class="bar">' +
+      '<div class="inner">' +
+        '<div class="left"><span class="logo">Demo Subs</span></div>' +
+        '<div class="right">' +
+          '<div class="cluster">' +
+            '<div class="signing"><span class="spinner"></span>Signing you in…</div>' +
+            '<div class="navbtn" onclick="location.href=\'locations.html' + qs + '\'">' +
+              '<span class="pin">📍</span>Locations' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  var LOGGED_IN =
+    '<div class="bar">' +
+      '<div class="inner">' +
+        '<div class="left">' +
+          '<a class="navlink" href="locations.html' + qs + '">' +
+            '<div class="pin">📍</div>' +
+            '<div class="lbl">Locations</div>' +
+          '</a>' +
+          '<span class="logo">Demo Subs</span>' +
+        '</div>' +
+        '<div class="right">' +
+          '<div class="cluster">' +
+            '<div class="bag">🛍 0</div>' +
+            '<div class="navbtn pill" onclick="location.href=\'rewards.html' + qs + '\'">' +
+              '<span class="pin">⭐</span>120 Points' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  var hdr = document.getElementById('hdr');
+  var status = document.getElementById('status');
+  var dbg = document.getElementById('debug');
+  var start = Date.now();
+  var loggedIn = false;
+
+  function xpathOf(el) {
+    var parts = [];
+    while (el && el.nodeType === 1) {
+      var i = 1, s = el.previousElementSibling;
+      while (s) { if (s.tagName === el.tagName) i++; s = s.previousElementSibling; }
+      parts.unshift(el.tagName.toLowerCase() + '[' + i + ']');
+      el = el.parentElement;
+    }
+    return '/' + parts.join('/');
+  }
+
+  function renderDebug() {
+    if (!showDebug) return;
+    var slot = document.evaluate('/html/body/div[1]/header[1]/div[1]/div[1]/div[2]/div[1]/div[2]',
+      document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+    var loc = hdr.querySelector('.lbl') || hdr.querySelector('.cluster .navbtn');
+    dbg.innerHTML =
+      '<b>state:</b> ' + (loggedIn ? 'logged-in' : 'signing-in') + '<br>' +
+      '<b>Locations xpath now:</b> ' + (loc ? xpathOf(loc) : '-') + '<br>' +
+      '<b>…/header[1]/div[1]/div[1]/div[2]/div[1]/div[2] holds:</b> ' + (slot ? slot.textContent.trim() : '-');
+  }
+
+  function setLoggedIn() {
+    loggedIn = true;
+    hdr.innerHTML = LOGGED_IN;
+    status.textContent = 'Signed in. Rewards balance: 120 points.';
+    document.title = 'Demo Subs – Home (signed in)';
+    renderDebug();
+  }
+
+  if (instant || delay === 0) { setLoggedIn(); return; }
+
+  hdr.innerHTML = LOADING;
+  function tick() {
+    if (loggedIn) return;
+    var left = Math.max(0, delay - Math.floor((Date.now() - start) / 1000));
+    status.textContent = 'Verifying your code… header settles in ' + left + 's';
+    renderDebug();
+    if (Date.now() - start >= delay * 1000) { setLoggedIn(); return; }
+    setTimeout(tick, 250);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Subs – Menu List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header><div class="bar"><div class="inner"><div class="left"><span class="logo">Demo Subs</span></div></div></div></header>
+<main>
+  <h1>Menu List</h1>
+  <p id="store"></p>
+  <div class="menu-item"><b>Classic Club Sub</b> – $9.49</div>
+  <div class="menu-item"><b>Meatball Sub</b> – $8.99</div>
+  <div class="menu-item"><b>Veggie Sub</b> – $7.99</div>
+  <p><a class="back" href="index.html">← Home</a></p>
+</main>
+</div>
+<script>
+  var s = new URLSearchParams(location.search).get('store');
+  document.getElementById('store').textContent = s ? 'Pickup store: ' + s : '';
+</script>
+</body>
+</html>
