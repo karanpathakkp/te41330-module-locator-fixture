@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ring header</title>
+<style>
+  body { margin: 0; font: 16px -apple-system, Helvetica, Arial, sans-serif; background: #fff; }
+  .css-hdr { display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; background: #b71c1c; }
+  .css-row { display: flex; align-items: center; gap: 18px; }
+  .css-lnk { position: relative; display: flex; align-items: center; padding: 8px 12px; color: #fff; text-decoration: none; border-radius: 8px; }
+  .r-eqz5dr { display: flex; flex-direction: row; align-items: center; }
+  .r-u8s1d { position: absolute; }
+  .r-42olwf { border-color: transparent; border-style: solid; }
+  .css-logo { color: #fff; font-weight: 700; font-size: 20px; }
+  main { padding: 32px; }
+</style>
+</head>
+<body>
+<div id="main-content">
+  <div></div>
+  <div>
+    <div>
+      <div>
+        <div>
+          <header>
+            <div class="css-hdr">
+              <div class="css-logo">FIXTURE</div>
+              <div class="css-row">
+                <a href="menu.html" aria-label="Menu" role="link" tabindex="0" class="css-lnk"><div role="presentation" class="r-eqz5dr"><div>Menu</div></div><div aria-hidden="true" class="r-42olwf r-u8s1d" style="border-radius: 8px; inset: -5px; border-width: 4px;"></div></a>
+                <a href="rewards.html" aria-label="Offers" role="link" tabindex="0" class="css-lnk"><div role="presentation" class="r-eqz5dr"><div>Offers</div></div><div aria-hidden="true" class="r-42olwf r-u8s1d" style="border-radius: 8px; inset: -5px; border-width: 4px;"></div></a>
+                <a href="index.html" aria-label="Franchise" role="link" tabindex="0" class="css-lnk"><div role="presentation" class="r-eqz5dr"><div>Franchise</div></div><div aria-hidden="true" class="r-42olwf r-u8s1d" style="border-radius: 8px; inset: -5px; border-width: 4px;"></div></a>
+                <a href="locations.html" aria-label="Locations" role="link" tabindex="0" class="css-lnk"><div role="presentation" class="r-eqz5dr"><div>Locations</div></div><div aria-hidden="true" class="r-42olwf r-u8s1d" style="border-radius: 8px; inset: -5px; border-width: 4px;"></div></a>
+                <a href="rewards.html" aria-label="Account" role="link" tabindex="0" class="css-lnk"><div role="presentation" class="r-eqz5dr"><div>Account</div></div><div aria-hidden="true" class="r-42olwf r-u8s1d" style="border-radius: 8px; inset: -5px; border-width: 4px;"></div></a>
+              </div>
+            </div>
+          </header>
+        </div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <h1>Ring header</h1>
+    <p>Each header link is &lt;a aria-label role=link&gt; with a text div and an aria-hidden focus ring drawn on top.</p>
+    <p id="hit"></p>
+  </main>
+</div>
+<script>
+  var a = document.querySelector('a[aria-label="Locations"]');
+  var r = a.getBoundingClientRect();
+  var hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+  document.getElementById('hit').textContent = 'Top element at the centre of Locations: ' + hit.tagName.toLowerCase() + (hit.getAttribute('aria-hidden') ? ' aria-hidden=' + hit.getAttribute('aria-hidden') : '') + (hit === a.lastElementChild ? ' (the ring)' : '');
+</script>
+</body>
+</html>
